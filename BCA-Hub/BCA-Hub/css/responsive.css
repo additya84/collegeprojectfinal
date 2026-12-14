@@ -27,6 +27,7 @@
 
 .menu { display: flex; flex-direction: column; gap: 12px; }
 .menu a { color: inherit; text-decoration: none; }
+.menu-item > i { flex: 0 0 22px; width: 22px; text-align: center; font-size: 18px; }
 .menu-item {
   display: flex;
   align-items: center;
@@ -157,6 +158,11 @@
 
 
 img { max-width: 100%; height: auto; }
+.profile img,
+.profile-box img,
+.profile-icon img,
+#sidebarAvatar,
+#topAvatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
 video { max-width: 100%; }
 table { max-width: 100%; overflow-x: auto; display: block; }
 pre, code { white-space: pre-wrap; word-break: break-word; }
@@ -244,7 +250,11 @@ input, select, textarea { max-width: 100%; }
     font-size: 14px !important;
   }
   .profile-text { display: none !important; }
-  .profile img { width: 36px !important; height: 36px !important; }
+  .profile img,
+  .profile-box img,
+  .profile-icon img,
+  #sidebarAvatar,
+  #topAvatar { width: 36px !important; height: 36px !important; }
 
   
   .welcome-banner,

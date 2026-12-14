@@ -64,6 +64,13 @@ body{
     font-size:35px;
     cursor:pointer;
 }
+.profile-icon img{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+}
 .hero-section{
     width:90%;
     margin:50px auto;
