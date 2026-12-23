@@ -220,10 +220,11 @@ function getLearningStats() {
 }
 
 function saveQuizProgress(result) {
+    const savedStats = getLearningStats();
     const stats = {
-        quizzes: [],
-        notes: [],
-        ...getLearningStats()
+        ...savedStats,
+        quizzes: Array.isArray(savedStats.quizzes) ? savedStats.quizzes : [],
+        notes: Array.isArray(savedStats.notes) ? savedStats.notes : []
     };
 
     const existingIndex = stats.quizzes.findIndex((quiz) => quiz.quizId === result.quizId);

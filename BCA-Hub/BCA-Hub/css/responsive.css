@@ -492,3 +492,81 @@ input, select, textarea { max-width: 100%; }
   .quiz-question h3 { font-size: 15px !important; }
   .top-center input { font-size: 13px !important; padding: 8px 14px !important; }
 }
+
+/* Shared layout safeguards for phones and small tablets. Keep this section last
+   so page-specific styles above cannot reintroduce horizontal overflow. */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body { max-width: 100%; }
+
+@media (max-width: 768px) {
+  body { overflow-x: hidden; }
+
+  .main-content,
+  .container,
+  .quiz-container,
+  .result-container,
+  main,
+  section { min-width: 0; }
+
+  .main-content { padding-top: 16px !important; }
+
+  nav.navbar {
+    position: relative;
+    height: auto !important;
+    min-height: 64px;
+    padding: 12px 14px !important;
+  }
+  nav.navbar .logo { margin: 0; gap: 8px; }
+  nav.navbar .nav-links { max-width: 100%; }
+  nav.navbar .nav-links li { max-width: 100%; }
+
+  .top-navbar { border-radius: 14px; }
+  .top-left, .top-right, .profile, .section-title { min-width: 0; }
+  .top-left h1, .top-left h2,
+  h1, h2, h3 { overflow-wrap: anywhere; }
+
+  .sidebar-toggle { touch-action: manipulation; }
+  .menu-item { min-height: 46px; }
+
+  button, .btn, a.button, .hero-btn, .download-btn {
+    min-height: 42px;
+    touch-action: manipulation;
+  }
+
+  table { width: 100%; }
+  pre, code { max-width: 100%; }
+
+  .hero-section,
+  .resources-section,
+  .topic-section,
+  .content-section { max-width: 100%; }
+
+  .placement-example-panel,
+  .formula-card,
+  .question-card,
+  .content-card { max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .sidebar { width: min(280px, 86vw) !important; }
+  .main-content,
+  .dashboard > .container,
+  .dashboard > .quiz-container,
+  .dashboard > .result-container { padding: 12px !important; }
+
+  .top-navbar { gap: 8px !important; }
+  .top-right { gap: 8px !important; }
+  .icon-box { width: 40px; height: 40px; }
+
+  .hero-section { width: calc(100% - 24px) !important; margin: 18px auto !important; }
+  .resource-grid, .topic-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .resource-card, .topic-card { min-width: 0; }
+
+  .table-container,
+  .table-responsive { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { min-width: 520px; }
+}

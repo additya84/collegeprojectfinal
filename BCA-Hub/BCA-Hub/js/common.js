@@ -44,6 +44,12 @@
   var courseEls = document.querySelectorAll(".profile span, .profile-box span, #sidebarCourse, #topCourse");
   courseEls.forEach(function(el) { if (el && profile.course) el.textContent = profile.course; });
   var sidebarWelcome = document.querySelector("#sidebarWelcome");
+  var pagePath = window.location.pathname.replace(/\\/g, "/").toLowerCase();
+  if (pagePath.indexOf("/pages/notes/") !== -1 && !document.querySelector('script[src*="track-learning.js"]')) {
+    var trackerScript = document.createElement("script");
+    trackerScript.src = commonScript ? new URL("track-learning.js", commonScript.src).href : "";
+    if (trackerScript.src) document.body.appendChild(trackerScript);
+  }
   if (sidebarWelcome && profile.fullName) sidebarWelcome.textContent = "Welcome back, " + profile.fullName + " 👋";
 });
 

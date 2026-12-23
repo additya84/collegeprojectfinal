@@ -107,6 +107,7 @@ body{
 }
 
 .hero-btn{
+    display:inline-block;
     border:none;
     padding:18px 35px;
     border-radius:15px;
@@ -115,6 +116,7 @@ body{
     font-size:18px;
     font-weight:600;
     cursor:pointer;
+    text-decoration:none;
 }
 
 .hero-right img{
@@ -162,6 +164,36 @@ body{
 
 .resource-card p{
     color:#6b7280;
+}
+.resource-card .resource-example{
+    margin:18px 0 24px;
+    padding:14px;
+    border-radius:12px;
+    background:#f8fafc;
+    color:#334155;
+    font-size:14px;
+    line-height:1.65;
+    text-align:left;
+}
+.placement-example-panel{
+    width:90%;
+    max-width:1100px;
+    margin:45px auto;
+    padding:28px 32px;
+    border:1px solid #dbeafe;
+    border-radius:20px;
+    background:#eff6ff;
+    color:#1e293b;
+    line-height:1.75;
+}
+.placement-example-panel h2{ margin:0 0 10px; font-size:26px; }
+.placement-example-panel p{ margin:10px 0; color:#475569; }
+.worked-example{
+    margin:16px 0;
+    padding:16px 18px;
+    border-left:4px solid #2563eb;
+    border-radius:8px;
+    background:white;
 }
 
 .aptitude i{
@@ -375,6 +407,9 @@ body{
 }
 
 @media(max-width:768px){
+
+    .placement-example-panel{ padding:22px 18px; }
+    .placement-example-panel h2{ font-size:22px; }
 
     .topic-grid{
         grid-template-columns:1fr;

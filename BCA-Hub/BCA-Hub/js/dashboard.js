@@ -69,9 +69,14 @@ function renderUserDetails() {
 
 function getLearningStats() {
     try {
-        return JSON.parse(localStorage.getItem(learningStatsKey)) || {};
+        const stats = JSON.parse(localStorage.getItem(learningStatsKey)) || {};
+        return {
+            ...stats,
+            notes: Array.isArray(stats.notes) ? stats.notes : [],
+            quizzes: Array.isArray(stats.quizzes) ? stats.quizzes : []
+        };
     } catch {
-        return {};
+        return { notes: [], quizzes: [] };
     }
 }
 
@@ -80,8 +85,20 @@ function saveLearningStats(stats) {
 }
 
 function calculateProgress(stats) {
-    const quizzes = Array.isArray(stats.quizzes) ? stats.quizzes : [];
-    const notes = Array.isArray(stats.notes) ? stats.notes : [];
+    const uniqueQuizzes = new Map();
+    (Array.isArray(stats.quizzes) ? stats.quizzes : []).forEach((quiz, index) => {
+        if (!quiz || !Number.isFinite(Number(quiz.percent))) return;
+        const quizId = quiz.quizId || `${quiz.subject || "quiz"}-${quiz.title || index}`;
+        uniqueQuizzes.set(quizId, quiz);
+    });
+    const quizzes = Array.from(uniqueQuizzes.values());
+    const uniqueNotes = new Map();
+    (Array.isArray(stats.notes) ? stats.notes : []).forEach((note) => {
+        if (!note) return;
+        const noteId = note.noteId || note.title;
+        if (noteId) uniqueNotes.set(noteId, note);
+    });
+    const notes = Array.from(uniqueNotes.values());
     const averageScore = quizzes.length
         ? Math.round(quizzes.reduce((total, quiz) => total + Number(quiz.percent || 0), 0) / quizzes.length)
         : 0;
@@ -147,7 +164,7 @@ function getProgressMessage(progress) {
         return "Good pace. Add more notes and quizzes.";
     }
 
-    return "Start with notes, then attempt a quiz.";
+    return "Read a Notes page for 12 seconds or complete a quiz to start tracking progress.";
 }
 
 function renderProgress() {
@@ -177,6 +194,7 @@ function renderProgress() {
             <p>Notes read: ${progressData.notesRead}</p>
             <p>Quizzes completed: ${progressData.quizzesTaken}</p>
             <p>Average quiz score: ${progressData.averageScore}%</p>
+            <p>A Notes page counts after 12 seconds of active reading.</p>
             <p>${getProgressMessage(progressData.progress)}</p>
         `;
     }
@@ -194,7 +212,7 @@ document.querySelectorAll(".note-card button").forEach((button) => {
             ...getLearningStats()
         };
 
-        if (!stats.notes.some((note) => note.noteId === title)) {
+        if (!stats.notes.some((note) => note && (note.noteId === title || note.title === title))) {
             stats.notes.push({
                 noteId: title,
                 title,
@@ -208,3 +226,6 @@ document.querySelectorAll(".note-card button").forEach((button) => {
 
 renderUserDetails();
 renderProgress();
+window.addEventListener("storage", (event) => {
+    if (event.key === learningStatsKey) renderProgress();
+});
