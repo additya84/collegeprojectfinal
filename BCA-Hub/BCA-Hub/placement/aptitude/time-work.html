@@ -17,8 +17,8 @@ href="./tw.css">
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="../../css/responsive.css">
-
-
+    <link rel="stylesheet" href="../study-guide.css">
+</head>
 <body>
 <div class="dashboard">
 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
@@ -584,6 +584,89 @@ D = 9 Days
 
 </div>
 
+</section>
+
+<section class="sg-wrap" data-sg-guide="1">
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-layer-group"></i> Complete Guide: All 7 Types of Time &amp; Work Problems</h2>
+    <p class="sg-subtitle">Always use the LCM Total Work method — faster and error-free compared to fractions.</p>
+    <div class="sg-grid">
+      <div class="sg-card">
+  <span class="sg-card-num">Type 1</span>
+  <h3>LCM Method (Standard)</h3>
+  <p>Take LCM of individual days as Total Work; divide to get daily units.</p>
+  <code class="sg-formula">Time = Total Work / Combined Efficiency</code>
+  <div class="sg-example"><strong>Example:</strong> A=10d, B=15d → LCM=30. Eff: A=3, B=2 → Together = 30/5 = 6 days.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 2</span>
+  <h3>Efficiency Ratio</h3>
+  <p>Efficiency is inversely proportional to time taken.</p>
+  <code class="sg-formula">If A is 2× as fast as B → Time A : B = 1 : 2</code>
+  <div class="sg-example"><strong>Example:</strong> A takes 12 days → B takes 24 days; together 8 days.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 3</span>
+  <h3>Leaving / Joining Mid-Work</h3>
+  <p>Compute units completed before the change, then divide remaining work.</p>
+  <code class="sg-formula">Remaining = Total − (Done in Phase 1)</code>
+  <div class="sg-example"><strong>Example:</strong> A+B work 2 days, then A leaves → B finishes remaining at B's rate.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 4</span>
+  <h3>Alternate Days Work</h3>
+  <p>Treat 1 cycle (2 days) as one block, handle remainder carefully.</p>
+  <code class="sg-formula">Cycles = floor(Total / Work per Cycle)</code>
+  <div class="sg-example"><strong>Example:</strong> Divide leftover units day-by-day starting with the first worker.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 5</span>
+  <h3>Chain Rule (M-D-H / W)</h3>
+  <p>Scale men, days, hours, and work with one universal formula.</p>
+  <code class="sg-formula">(M₁ × D₁ × H₁) / W₁ = (M₂ × D₂ × H₂) / W₂</code>
+  <div class="sg-example"><strong>Example:</strong> 12 men build wall in 10 days → 15 men take (12×10)/15 = 8 days.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 6</span>
+  <h3>Wages Distribution</h3>
+  <p>Total money is split strictly in the ratio of work done (not days).</p>
+  <code class="sg-formula">Wage Share ∝ Work Completed</code>
+  <div class="sg-example"><strong>Example:</strong> If A does 3/5 of work, A gets 3/5 of total wage.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 7</span>
+  <h3>Pipes & Cisterns</h3>
+  <p>Inlet pipes have positive efficiency; leak/outlet pipes have negative efficiency.</p>
+  <code class="sg-formula">Net Rate = Inlet₁ + Inlet₂ − Outlet</code>
+  <div class="sg-example"><strong>Example:</strong> Fill=10h, Empty=15h → LCM=30 → Net = 3−2 = 1 u/h → 30 hrs.</div>
+</div>
+    </div>
+  </div>
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-bolt"></i> Placement Practice Questions</h2>
+    <div class="sg-qa-list">
+      <details class="sg-qa">
+  <summary>Q1. A takes 12 days, B takes 18 days. How many days will they take working together?</summary>
+  <div class="sg-qa-body">LCM(12,18) = 36. A=3 u/d, B=2 u/d. Together = 36/5 = <strong>7.2 days</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q2. A and B complete a job in 6 days. A alone takes 10 days. Find B's time alone.</summary>
+  <div class="sg-qa-body">LCM(6,10)=30. A+B=5, A=3 ⇒ B=2 u/d. Time = 30/2 = <strong>15 days</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q3. If 15 workers finish a task in 16 days, how many workers are needed to finish it in 10 days?</summary>
+  <div class="sg-qa-body">M₁D₁ = M₂D₂ → 15×16 = M₂×10 → M₂ = <strong>24 workers</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q4. A fills a tank in 8 hrs, B empties it in 12 hrs. Opened together, when is the tank full?</summary>
+  <div class="sg-qa-body">LCM=24. Net = 3 − 2 = 1 u/hr → <strong>24 hours</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q5. A (10d) and B (20d) work alternately starting with A. When is work finished?</summary>
+  <div class="sg-qa-body">LCM=20. A=2, B=1 → 3 units per 2-day cycle. 6 cycles (12 days) = 18 units. Day 13: A finishes 2 units → <strong>13 days</strong>.</div>
+</details>
+    </div>
+  </div>
 </section>
 
 <footer>

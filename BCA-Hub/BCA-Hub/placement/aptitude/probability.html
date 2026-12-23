@@ -8,7 +8,8 @@
 <link rel="stylesheet" href="pro.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../../css/responsive.css">
-
+    <link rel="stylesheet" href="../study-guide.css">
+</head>
 <body>
 <div class="dashboard">
 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
@@ -508,6 +509,89 @@ Watch the complete Probability preparation playlist.
 </div>
 
 </div>
+</section>
+
+<section class="sg-wrap" data-sg-guide="1">
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-layer-group"></i> Complete Guide: All 7 Types of Probability Problems</h2>
+    <p class="sg-subtitle">Covers coins, dice, deck of 52 cards, urn/balls, complementary events, and leap years.</p>
+    <div class="sg-grid">
+      <div class="sg-card">
+  <span class="sg-card-num">Type 1</span>
+  <h3>Coins (1, 2, or 3 Coins)</h3>
+  <p>Sample space size is 2ⁿ for n coin tosses.</p>
+  <code class="sg-formula">P(E) = Favorable / 2ⁿ</code>
+  <div class="sg-example"><strong>Example:</strong> 2 coins, at least 1 Head: {HH,HT,TH} = 3/4.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 2</span>
+  <h3>Dice (1 or 2 Dice)</h3>
+  <p>Sample space is 6ⁿ (6 for 1 die, 36 for 2 dice).</p>
+  <code class="sg-formula">Sum 7 has max ways (6/36 = 1/6)</code>
+  <div class="sg-example"><strong>Example:</strong> Sum = 9: (3,6),(4,5),(5,4),(6,3) = 4/36 = 1/9.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 3</span>
+  <h3>Deck of 52 Playing Cards</h3>
+  <p>Know the breakdown cold: 26 Red, 26 Black; 4 Suits (13 each); 12 Face cards.</p>
+  <code class="sg-formula">4 Aces, 4 Kings, 4 Queens, 4 Jacks</code>
+  <div class="sg-example"><strong>Example:</strong> Drawing a red king = 2/52 = 1/26.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 4</span>
+  <h3>Balls from a Bag (With / Without Replacement)</h3>
+  <p>Use combinations for simultaneous draws.</p>
+  <code class="sg-formula">P = (Fav Ways) / (nCr Total Ways)</code>
+  <div class="sg-example"><strong>Example:</strong> 3 Red & 2 Blue; draw 2 Red = 3C2 / 5C2 = 3/10.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 5</span>
+  <h3>Complementary Event (At Least One)</h3>
+  <p>Always subtract 'None' from 1 for 'at least one' questions.</p>
+  <code class="sg-formula">P(At least 1) = 1 − P(None)</code>
+  <div class="sg-example"><strong>Example:</strong> At least 1 Tail in 3 tosses = 1 − 1/8 = 7/8.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 6</span>
+  <h3>Leap Year vs Non-Leap Year</h3>
+  <p>365 = 52 wks + 1 day; 366 = 52 wks + 2 days.</p>
+  <code class="sg-formula">53 Sundays: Non-leap = 1/7 | Leap = 2/7</code>
+  <div class="sg-example"><strong>Example:</strong> 2 extra days can be (Sun,Mon) or (Sat,Sun) → 2/7.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 7</span>
+  <h3>Independent Events (AND / OR)</h3>
+  <p>For independent events multiply probabilities.</p>
+  <code class="sg-formula">P(A∩B) = P(A)×P(B) | P(A∪B) = P(A)+P(B)−P(A∩B)</code>
+  <div class="sg-example"><strong>Example:</strong> Two people solve independently (1/2, 1/3) → ≥1 solves = 1−(1/2)(2/3) = 2/3.</div>
+</div>
+    </div>
+  </div>
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-bolt"></i> Placement Practice Questions</h2>
+    <div class="sg-qa-list">
+      <details class="sg-qa">
+  <summary>Q1. Two dice are rolled. Find the probability of getting a sum greater than 9.</summary>
+  <div class="sg-qa-body">Sums 10, 11, 12 → 3+2+1 = 6 outcomes. P = 6/36 = <strong>1/6</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q2. One card is drawn from 52 cards. Probability it is a face card or a spade?</summary>
+  <div class="sg-qa-body">Face = 12, Spade = 13, Both (J,Q,K of spades) = 3 → (12+13−3)/52 = 22/52 = <strong>11/26</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q3. A bag has 4 red and 5 green balls. Two are drawn at random. Probability both are green?</summary>
+  <div class="sg-qa-body">5C2 / 9C2 = 10 / 36 = <strong>5/18</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q4. Probability of getting 53 Mondays in a leap year?</summary>
+  <div class="sg-qa-body">366 days = 52 weeks + 2 days. 2 of 7 consecutive pairs contain Monday → <strong>2/7</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q5. A solves a problem with prob 1/3 and B with 1/4. Probability the problem gets solved?</summary>
+  <div class="sg-qa-body">1 − P(neither) = 1 − (2/3 × 3/4) = 1 − 1/2 = <strong>1/2</strong>.</div>
+</details>
+    </div>
+  </div>
 </section>
 
 <footer>

@@ -15,8 +15,8 @@
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="../../css/responsive.css">
-
-
+    <link rel="stylesheet" href="../study-guide.css">
+</head>
 <body>
 <div class="dashboard">
 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
@@ -408,6 +408,82 @@ Download PDF
 
 </div>
 
+</section>
+
+<section class="sg-wrap" data-sg-guide="1">
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-compass"></i> Complete Guide: All 6 Types of Direction Sense</h2>
+    <p class="sg-subtitle">Master compass turns, Pythagoras shortest distance, and sunrise/sunset shadow rules.</p>
+    <div class="sg-grid">
+      <div class="sg-card">
+  <span class="sg-card-num">Type 1</span>
+  <h3>Final Facing Direction</h3>
+  <p>Cancel opposite turns: 1 Left + 1 Right = 0; 2 Left = 2 Right = Opposite.</p>
+  <code class="sg-formula">4 Lefts / 4 Rights = Same Direction</code>
+  <div class="sg-example"><strong>Example:</strong> Facing North → R → R → L = net 1 Right = East.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 2</span>
+  <h3>Shortest Distance (Displacement)</h3>
+  <p>Combine net North–South (y) and net East–West (x), then apply Pythagoras.</p>
+  <code class="sg-formula">Distance = √(x² + y²)</code>
+  <div class="sg-example"><strong>Example:</strong> 3 km East, 4 km North → √(9+16) = 5 km North-East.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 3</span>
+  <h3>Shadow Problems (Morning & Evening)</h3>
+  <p>Sun rises in East (shadow falls West) and sets in West (shadow falls East).</p>
+  <code class="sg-formula">Morning: Facing N → shadow LEFT | Facing S → shadow RIGHT</code>
+  <div class="sg-example"><strong>Example:</strong> Evening reverses Morning left/right rules.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 4</span>
+  <h3>Degree Rotation (CW / ACW)</h3>
+  <p>Add all Clockwise angles and subtract Anticlockwise angles.</p>
+  <code class="sg-formula">90° CW = Right | 90° ACW = Left | 180° = Opposite</code>
+  <div class="sg-example"><strong>Example:</strong> Facing East, 135° CW → South-West.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 5</span>
+  <h3>Coded Direction Puzzles</h3>
+  <p>Decode symbols (e.g., A # B means A is East of B) onto an x–y grid.</p>
+  <code class="sg-formula">Draw each pair immediately with fixed grid scale</code>
+  <div class="sg-example"><strong>Example:</strong> Keep origin at first reference point.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 6</span>
+  <h3>Reverse (Starting Direction)</h3>
+  <p>Work backwards from the final direction by flipping every turn.</p>
+  <code class="sg-formula">Left ↔ Right when going backwards</code>
+  <div class="sg-example"><strong>Example:</strong> Ended facing West after turning Right → started facing South.</div>
+</div>
+    </div>
+  </div>
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-bolt"></i> Placement Practice Questions</h2>
+    <div class="sg-qa-list">
+      <details class="sg-qa">
+  <summary>Q1. Ravi walks 6 km North, 8 km East. How far and in which direction is he from the start?</summary>
+  <div class="sg-qa-body">Distance = √(6² + 8²) = √100 = <strong>10 km North-East</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q2. One morning at sunrise, A and B talk face-to-face. B's shadow falls exactly to A's right. Which direction is A facing?</summary>
+  <div class="sg-qa-body">Morning shadow falls West. If West is A's right, A is facing <strong>South</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q3. Facing North-West, a man turns 90° CW, then 180° ACW. Final direction?</summary>
+  <div class="sg-qa-body">Net = 90° ACW from NW = <strong>South-West</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q4. P walks 5 m East, 3 m North, 5 m West. Distance from start?</summary>
+  <div class="sg-qa-body">East and West cancel → <strong>3 m North</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q5. After turning Left, Right, Right, Maya faces East. What direction did she start facing?</summary>
+  <div class="sg-qa-body">L+R cancel → net 1 Right = East → started facing <strong>North</strong>.</div>
+</details>
+    </div>
+  </div>
 </section>
 
 <footer>

@@ -20,8 +20,8 @@ href="./resume.css">
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="../../css/responsive.css">
-
-
+    <link rel="stylesheet" href="../study-guide.css">
+</head>
 <body>
 <div class="dashboard">
 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
@@ -371,6 +371,78 @@ Possible improvements:
 
 </div>
 
+</section>
+
+<section class="sg-wrap" data-sg-guide="1">
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-file-circle-check"></i> Resume-Based Interview Guide (All 6 Question Types)</h2>
+    <p class="sg-subtitle">Golden rule: <strong>If it is written on your resume, it is fair game for 15 minutes of deep questioning.</strong></p>
+    <div class="sg-grid">
+      <div class="sg-card">
+  <span class="sg-card-num">Type 1</span>
+  <h3>Project Overview & Purpose</h3>
+  <p>Explain your project in 30 seconds: Problem → Solution → Tech Stack → Live Outcome.</p>
+  <code class="sg-formula">What problem does it solve & who uses it?</code>
+  <div class="sg-example"><strong>Example:</strong> Avoid reading code line-by-line during intro.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 2</span>
+  <h3>Your Exact Contribution</h3>
+  <p>In group projects, interviewers immediately test who actually coded what.</p>
+  <code class="sg-formula">Be crisp about modules YOU built</code>
+  <div class="sg-example"><strong>Example:</strong> State frontend, backend, DB, or testing ownership honestly.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 3</span>
+  <h3>Why This Tech Stack?</h3>
+  <p>Justify choosing SQL vs NoSQL, C# vs JS, or Bootstrap vs CSS.</p>
+  <code class="sg-formula">Compare 1 alternative you considered</code>
+  <div class="sg-example"><strong>Example:</strong> Example: 'Chose MySQL for structured relational notes/users.'</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 4</span>
+  <h3>Database & Architecture Flow</h3>
+  <p>Trace a button click from UI → Backend/API → Database → Response.</p>
+  <code class="sg-formula">Know your table names & primary/foreign keys</code>
+  <div class="sg-example"><strong>Example:</strong> Explain login/auth flow if your app has login.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 5</span>
+  <h3>Hardest Bug / Challenge</h3>
+  <p>Every interviewer asks what broke and how you debugged it.</p>
+  <code class="sg-formula">Bug → Debugging Step → Fix → Lesson</code>
+  <div class="sg-example"><strong>Example:</strong> Keep 1 real bug ready for each project.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 6</span>
+  <h3>Skills, Certifications & Gaps</h3>
+  <p>Expect 1–2 practical checks on every skill and certificate listed.</p>
+  <code class="sg-formula">Only list tools you can demo or explain</code>
+  <div class="sg-example"><strong>Example:</strong> Be ready to state what you'd improve in v2 of your project.</div>
+</div>
+    </div>
+  </div>
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-bolt"></i> Practice Answering These Resume Probes</h2>
+    <div class="sg-qa-list">
+      <details class="sg-qa">
+  <summary>Q1. If you had one more month, what would you improve in your project?</summary>
+  <div class="sg-qa-body">Mention 2 realistic upgrades like input validation, role-based access, caching, unit tests, or better mobile responsiveness.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q2. How did you store passwords securely in your project?</summary>
+  <div class="sg-qa-body">Explain password hashing (e.g., bcrypt/PBKDF2) instead of storing plain text, and mention parameterized queries to prevent SQL injection.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q3. You listed 'SQL' — explain INNER JOIN vs LEFT JOIN on your project tables.</summary>
+  <div class="sg-qa-body">INNER JOIN returns only matching records (e.g., students who submitted quizzes); LEFT JOIN keeps ALL students even if they haven't taken a quiz yet (NULL).</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q4. What did you learn from your online certification beyond watching videos?</summary>
+  <div class="sg-qa-body">Tie it to a concrete mini-project, GitHub repo, or problem solved using that certificate's topic.</div>
+</details>
+    </div>
+  </div>
 </section>
 
 <footer>

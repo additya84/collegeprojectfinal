@@ -20,8 +20,8 @@ href="./technical.css">
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="../../css/responsive.css">
-
-
+    <link rel="stylesheet" href="../study-guide.css">
+</head>
 <body>
 <div class="dashboard">
 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
@@ -463,6 +463,82 @@ Future Improvements:
 
 </div>
 
+</section>
+
+<section class="sg-wrap" data-sg-guide="1">
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-laptop-code"></i> Core BCA Technical Interview Cheat Sheet (6 Pillars)</h2>
+    <p class="sg-subtitle">Master these 6 core subjects — 85% of BCA fresher technical rounds pull directly from here.</p>
+    <div class="sg-grid">
+      <div class="sg-card">
+  <span class="sg-card-num">Pillar 1</span>
+  <h3>OOP Concepts (C++ / C# / Java)</h3>
+  <p>Know the 4 pillars with real-world examples + compile-time vs runtime polymorphism.</p>
+  <code class="sg-formula">Encapsulation, Abstraction, Inheritance, Polymorphism</code>
+  <div class="sg-example"><strong>Example:</strong> Overloading = compile-time; Overriding = runtime (virtual).</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Pillar 2</span>
+  <h3>Data Structures & Algorithms</h3>
+  <p>Compare Array vs Linked List, Stack (LIFO) vs Queue (FIFO), and sorting complexities.</p>
+  <code class="sg-formula">Binary Search = O(log n) | Quick/Merge = O(n log n)</code>
+  <div class="sg-example"><strong>Example:</strong> Be ready to code: palindrome, Fibonacci, reverse string, prime check, swap.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Pillar 3</span>
+  <h3>DBMS & SQL</h3>
+  <p>Keys (PK, FK, Unique), Normalization (1NF–3NF), ACID, JOIN types, DELETE vs TRUNCATE vs DROP.</p>
+  <code class="sg-formula">WHERE filters rows | HAVING filters groups</code>
+  <div class="sg-example"><strong>Example:</strong> Classic query: Find 2nd highest salary using LIMIT/OFFSET or subquery.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Pillar 4</span>
+  <h3>Operating Systems</h3>
+  <p>Process vs Thread, Deadlock (4 Coffman conditions), Scheduling (FCFS/SJF/RR), Paging & Virtual Memory.</p>
+  <code class="sg-formula">Mutual Exclusion, Hold&Wait, No Preemption, Circular Wait</code>
+  <div class="sg-example"><strong>Example:</strong> Explain context switching in 2 simple lines.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Pillar 5</span>
+  <h3>Computer Networks</h3>
+  <p>OSI 7 layers vs TCP/IP 4 layers, TCP vs UDP, HTTP vs HTTPS, DNS, GET vs POST.</p>
+  <code class="sg-formula">TCP = reliable/connection | UDP = fast/connectionless</code>
+  <div class="sg-example"><strong>Example:</strong> Trace what happens when you type a URL in the browser.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Pillar 6</span>
+  <h3>Web Dev (HTML / CSS / JS)</h3>
+  <p>Semantic HTML, Flexbox vs Grid, Box Model, let/const/var, == vs ===, DOM, Async/Await.</p>
+  <code class="sg-formula">=== checks value AND data type</code>
+  <div class="sg-example"><strong>Example:</strong> Explain responsive design and API fetch() clearly.</div>
+</div>
+    </div>
+  </div>
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-terminal"></i> Frequently Asked Coding &amp; SQL Questions</h2>
+    <div class="sg-qa-list">
+      <details class="sg-qa">
+  <summary>Q1. What is the difference between DELETE, TRUNCATE, and DROP in SQL?</summary>
+  <div class="sg-qa-body"><strong>DELETE</strong> removes selected rows (DML, can use WHERE, rollback possible). <strong>TRUNCATE</strong> removes all rows fast (DDL, resets identity). <strong>DROP</strong> removes the entire table structure and data (DDL).</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q2. Write a SQL query to find the 2nd highest salary.</summary>
+  <div class="sg-qa-body"><code>SELECT MAX(salary) FROM employees WHERE salary &lt; (SELECT MAX(salary) FROM employees);</code></div>
+</details>
+      <details class="sg-qa">
+  <summary>Q3. Difference between Stack and Queue?</summary>
+  <div class="sg-qa-body"><strong>Stack</strong> is LIFO (Last In First Out — undo, function call stack). <strong>Queue</strong> is FIFO (First In First Out — printer spool, CPU scheduling).</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q4. What is == vs === in JavaScript?</summary>
+  <div class="sg-qa-body"><code>==</code> compares values after type coercion (<code>5 == '5'</code> is true). <code>===</code> compares both value and type strictly (<code>5 === '5'</code> is false).</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q5. How do you explain when you don't know an answer?</summary>
+  <div class="sg-qa-body">'I haven't worked with that exact concept yet, but based on what I know about [related concept], here is how I would approach figuring it out.' — Never bluff!</div>
+</details>
+    </div>
+  </div>
 </section>
 
 <footer>

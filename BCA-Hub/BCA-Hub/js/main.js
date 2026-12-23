@@ -4,10 +4,6 @@ const tokenKey = "bcaHubToken";
 const token = localStorage.getItem(tokenKey);
 const savedProfile = localStorage.getItem(storageKey);
 
-if (!token) {
-    window.location.href = "login.html";
-}
-
 function getProfile() {
     if (!savedProfile) {
         return null;

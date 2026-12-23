@@ -15,8 +15,8 @@
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="../../css/responsive.css">
-
-
+    <link rel="stylesheet" href="../study-guide.css">
+</head>
 <body>
 <div class="dashboard">
 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
@@ -439,6 +439,103 @@ Download PDF
 
 </div>
 
+</section>
+
+<section class="sg-wrap" data-sg-guide="1">
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-layer-group"></i> Complete Guide: All 9 Types of Number Series</h2>
+    <p class="sg-subtitle">Spot any number series pattern within seconds by checking these 9 categories in order.</p>
+    <div class="sg-grid">
+      <div class="sg-card">
+  <span class="sg-card-num">Type 1</span>
+  <h3>Arithmetic (Constant Difference)</h3>
+  <p>Add or subtract the same number every step.</p>
+  <code class="sg-formula">d = T₂ − T₁ = T₃ − T₂</code>
+  <div class="sg-example"><strong>Example:</strong> 5, 11, 17, 23, 29 (+6)</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 2</span>
+  <h3>Geometric (Constant Ratio)</h3>
+  <p>Multiply or divide by a fixed ratio every step.</p>
+  <code class="sg-formula">r = T₂ / T₁ = T₃ / T₂</code>
+  <div class="sg-example"><strong>Example:</strong> 3, 9, 27, 81, 243 (×3)</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 3</span>
+  <h3>Difference of Differences</h3>
+  <p>When 1st differences aren't constant, check 2nd differences.</p>
+  <code class="sg-formula">Δ² = constant or AP</code>
+  <div class="sg-example"><strong>Example:</strong> 2, 5, 10, 17, 26 → diffs 3, 5, 7, 9 (+2)</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 4</span>
+  <h3>Squares & Cubes ± k</h3>
+  <p>Terms sit right near n² or n³ values.</p>
+  <code class="sg-formula">n², n²±1, n², n³±n</code>
+  <div class="sg-example"><strong>Example:</strong> 0, 7, 26, 63, 124 (n³ − 1)</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 5</span>
+  <h3>Prime Number Series</h3>
+  <p>Consecutive primes or primes with gaps.</p>
+  <code class="sg-formula">2, 3, 5, 7, 11, 13, 17, 19, 23...</code>
+  <div class="sg-example"><strong>Example:</strong> 4, 9, 25, 49, 121 (squares of primes)</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 6</span>
+  <h3>Fibonacci / Tribonacci</h3>
+  <p>Each term is sum of previous 2 (or 3) terms.</p>
+  <code class="sg-formula">Tₙ = Tₙ₋₁ + Tₙ₋₂</code>
+  <div class="sg-example"><strong>Example:</strong> 1, 2, 3, 5, 8, 13, 21</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 7</span>
+  <h3>Alternating (Interleaved)</h3>
+  <p>Two independent series hidden in odd and even positions.</p>
+  <code class="sg-formula">Split: (T₁, T₃, T₅) and (T₂, T₄, T₆)</code>
+  <div class="sg-example"><strong>Example:</strong> 2, 10, 4, 20, 6, 30 → 8</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 8</span>
+  <h3>Mixed Operations</h3>
+  <p>Alternating multiply & add/subtract patterns.</p>
+  <code class="sg-formula">×2+1, ×2+2, or ×a+b</code>
+  <div class="sg-example"><strong>Example:</strong> 2, 5, 11, 23, 47 (×2 + 1)</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 9</span>
+  <h3>Wrong Number Series</h3>
+  <p>Find the single term that breaks an otherwise clean pattern.</p>
+  <code class="sg-formula">Check differences around the odd jump</code>
+  <div class="sg-example"><strong>Example:</strong> 2, 4, 8, 15, 32 → 15 should be 16</div>
+</div>
+    </div>
+  </div>
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-bolt"></i> Placement Practice Questions</h2>
+    <div class="sg-qa-list">
+      <details class="sg-qa">
+  <summary>Q1. 3, 8, 15, 24, 35, ?</summary>
+  <div class="sg-qa-body">Differences: +5, +7, +9, +11, +13 → 35 + 13 = <strong>48</strong> (or n² − 1: 7² − 1 = 48).</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q2. 4, 9, 25, 49, 121, ?</summary>
+  <div class="sg-qa-body">Squares of primes: 2², 3², 5², 7², 11², 13² = <strong>169</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q3. 2, 5, 12, 27, 58, ?</summary>
+  <div class="sg-qa-body">Pattern: ×2+1, ×2+2, ×2+3, ×2+4, ×2+5 → 58×2+5 = <strong>121</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q4. Find the wrong term: 6, 12, 21, 33, 48, 65</summary>
+  <div class="sg-qa-body">Diffs: +6, +9, +12, +15, +18 → 48 + 18 = 66, so <strong>65</strong> is wrong.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q5. 10, 5, 5, 7.5, 15, ?</summary>
+  <div class="sg-qa-body">Multipliers: ×0.5, ×1, ×1.5, ×2, ×2.5 → 15 × 2.5 = <strong>37.5</strong>.</div>
+</details>
+    </div>
+  </div>
 </section>
 
 <footer>

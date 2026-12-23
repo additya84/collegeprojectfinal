@@ -16,8 +16,8 @@ href="./class.css">
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="../../css/responsive.css">
-
-
+    <link rel="stylesheet" href="../study-guide.css">
+</head>
 <body>
 <div class="dashboard">
 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
@@ -506,6 +506,75 @@ Download PDF
 
 </div>
 
+</section>
+
+<section class="sg-wrap" data-sg-guide="1">
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-filter"></i> Complete Guide: All 5 Types of Classification (Odd One Out)</h2>
+    <p class="sg-subtitle">Find the shared property binding 3 (or 4) items — the single item violating it is your answer.</p>
+    <div class="sg-grid">
+      <div class="sg-card">
+  <span class="sg-card-num">Type 1</span>
+  <h3>Odd Word Out</h3>
+  <p>Category mismatch (fruits vs vegetables, capitals vs countries, hardware vs software).</p>
+  <code class="sg-formula">Check shared class first</code>
+  <div class="sg-example"><strong>Example:</strong> Keyboard, Mouse, Monitor, Compiler → Compiler (software).</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 2</span>
+  <h3>Odd Letter Group</h3>
+  <p>Gap pattern, vowel/consonant count, or opposite pair check.</p>
+  <code class="sg-formula">Write alphabet positions</code>
+  <div class="sg-example"><strong>Example:</strong> ACE, BDF, GIK, RTV → RTV (+2,+2 except R→T=+2, T→V=+2; check vowels!).</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 3</span>
+  <h3>Odd Number</h3>
+  <p>Check Prime, Square, Cube, Divisibility, Even/Odd, and Digit Sum in that order.</p>
+  <code class="sg-formula">Primes > Squares/Cubes > Divisibility</code>
+  <div class="sg-example"><strong>Example:</strong> 27, 64, 125, 144 → 144 (square, others are cubes).</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 4</span>
+  <h3>Odd Number Pair</h3>
+  <p>Apply same formula (×k, +d, n², reverse digits) to both numbers.</p>
+  <code class="sg-formula">Compare second ÷ first</code>
+  <div class="sg-example"><strong>Example:</strong> (3,9), (4,16), (5,25), (6,30) → (6,30).</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 5</span>
+  <h3>Semantic / CS Group</h3>
+  <p>Common in BCA/IT tests: programming languages, OS, DBMS, protocols.</p>
+  <code class="sg-formula">Compare category layer</code>
+  <div class="sg-example"><strong>Example:</strong> MySQL, Oracle, PostgreSQL, Linux → Linux (OS).</div>
+</div>
+    </div>
+  </div>
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-bolt"></i> Placement Practice Questions</h2>
+    <div class="sg-qa-list">
+      <details class="sg-qa">
+  <summary>Q1. Odd one out: 17, 23, 29, 33, 37</summary>
+  <div class="sg-qa-body"><strong>33</strong> (composite = 3 × 11; all others are prime).</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q2. Odd one out: Python, Java, C++, Windows</summary>
+  <div class="sg-qa-body"><strong>Windows</strong> (operating system; others are programming languages).</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q3. Odd one out: 8, 27, 64, 100, 125</summary>
+  <div class="sg-qa-body"><strong>100</strong> (perfect square; others are perfect cubes).</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q4. Odd one out: AZ, BY, CX, DW, EV, FT</summary>
+  <div class="sg-qa-body"><strong>FT</strong> (F+T = 6+20 = 26; all others sum to 27 — opposite pairs).</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q5. Odd one out: Delhi, Mumbai, Jaipur, Lucknow</summary>
+  <div class="sg-qa-body"><strong>Mumbai</strong> — wait: actually Mumbai IS a state capital too! Better distinction check: Delhi (Union Territory/National Capital) vs state capitals → <strong>Delhi</strong>.</div>
+</details>
+    </div>
+  </div>
 </section>
 
 <footer>

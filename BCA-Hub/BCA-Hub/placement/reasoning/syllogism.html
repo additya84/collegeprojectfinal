@@ -15,8 +15,8 @@
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="../../css/responsive.css">
-
-
+    <link rel="stylesheet" href="../study-guide.css">
+</head>
 <body>
 <div class="dashboard">
 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
@@ -517,6 +517,82 @@ Download PDF
 
 </div>
 
+</section>
+
+<section class="sg-wrap" data-sg-guide="1">
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-circle-nodes"></i> Complete Guide: All 6 Types of Syllogism</h2>
+    <p class="sg-subtitle">Always draw the simplest Venn diagram first — a definite conclusion MUST hold true in ALL valid diagrams.</p>
+    <div class="sg-grid">
+      <div class="sg-card">
+  <span class="sg-card-num">Type 1</span>
+  <h3>All A are B</h3>
+  <p>Circle A sits strictly inside Circle B. 'Some B are A' is definitely true.</p>
+  <code class="sg-formula">All A are B ⇏ All B are A</code>
+  <div class="sg-example"><strong>Example:</strong> All dogs are animals → Some animals are dogs (True).</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 2</span>
+  <h3>Some A are B</h3>
+  <p>Circles A and B overlap partially. Reverse 'Some B are A' is also true.</p>
+  <code class="sg-formula">Some A are B ⇏ Some A are not B</code>
+  <div class="sg-example"><strong>Example:</strong> Never assume unshown negative relations.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 3</span>
+  <h3>No A is B</h3>
+  <p>Circles A and B are completely separated.</p>
+  <code class="sg-formula">No A is B ⇒ No B is A & Some A are not B</code>
+  <div class="sg-example"><strong>Example:</strong> No cat is bird → Some birds are not cats (True).</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 4</span>
+  <h3>Only a Few A are B</h3>
+  <p>Means BOTH 'Some A are B' AND 'Some A are NOT B' (common in modern exams).</p>
+  <code class="sg-formula">A cannot be fully inside B</code>
+  <div class="sg-example"><strong>Example:</strong> B CAN still be fully inside A (possibility).</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 5</span>
+  <h3>Either–Or Complementary Pairs</h3>
+  <p>Applies when both conclusions are individually false, share same terms, and form a pair.</p>
+  <code class="sg-formula">Pairs: Some+No | Some+Some Not | All+Some Not</code>
+  <div class="sg-example"><strong>Example:</strong> Cannot pair All + No in Either–Or.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 6</span>
+  <h3>Possibility Conclusions</h3>
+  <p>Even if a relation isn't definite, if ANY valid diagram allows it without breaking statements, possibility is TRUE.</p>
+  <code class="sg-formula">If definite FALSE → Possibility FALSE</code>
+  <div class="sg-example"><strong>Example:</strong> From 'Some A are B', 'All A being B is a possibility' = TRUE.</div>
+</div>
+    </div>
+  </div>
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-bolt"></i> Placement Practice Questions</h2>
+    <div class="sg-qa-list">
+      <details class="sg-qa">
+  <summary>Q1. Statements: All pens are books. Some books are bags. Conclusion: Some pens are bags.</summary>
+  <div class="sg-qa-body"><strong>False.</strong> Bags may overlap only the non-pen part of books.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q2. Statements: All A are B. No B is C. Conclusion: No A is C.</summary>
+  <div class="sg-qa-body"><strong>True.</strong> Since A is wholly inside B and B never touches C, A can never touch C.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q3. Statements: Some keys are locks. No lock is door. Conclusion: Some keys are not doors.</summary>
+  <div class="sg-qa-body"><strong>True.</strong> The keys that are locks cannot be doors.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q4. Statements: Some cats are dogs. Conclusions: (I) All cats are dogs. (II) Some cats are not dogs.</summary>
+  <div class="sg-qa-body"><strong>Either I or II follows</strong> (only wait: in standard exams check All+Some not complementary pair — both individually uncertain, one must hold!).</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q5. Statements: Only a few apples are red. Conclusion: All apples can be red (possibility).</summary>
+  <div class="sg-qa-body"><strong>False.</strong> 'Only a few' strictly means some apples are NOT red.</div>
+</details>
+    </div>
+  </div>
 </section>
 
 <footer>

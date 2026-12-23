@@ -11,8 +11,8 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../css/responsive.css">
-
-
+    <link rel="stylesheet" href="../study-guide.css">
+</head>
 <body>
 <div class="dashboard">
 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
@@ -483,6 +483,82 @@ Final Answer = ₹2500
 
 </div>
 
+</section>
+
+<section class="sg-wrap" data-sg-guide="1">
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-layer-group"></i> Complete Guide: All 6 Types of Simple Interest Problems</h2>
+    <p class="sg-subtitle">Quick formulas and shortcuts for SI problems in placement exams.</p>
+    <div class="sg-grid">
+      <div class="sg-card">
+  <span class="sg-card-num">Type 1</span>
+  <h3>Basic SI & Total Amount</h3>
+  <p>Interest grows by the exact same rupee amount every year.</p>
+  <code class="sg-formula">SI = (P × R × T) / 100 | A = P + SI</code>
+  <div class="sg-example"><strong>Example:</strong> P = ₹5,000, R = 8%, T = 3 yrs → SI = ₹1,200, Amount = ₹6,200.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 2</span>
+  <h3>Finding P, R, or T</h3>
+  <p>Rearrange SI = PRT/100 to isolate the unknown.</p>
+  <code class="sg-formula">P = 100×SI/(RT) | R = 100×SI/(PT) | T = 100×SI/(PR)</code>
+  <div class="sg-example"><strong>Example:</strong> SI ₹900 on ₹3,000 in 3 yrs → R = (90000)/(3000×3) = 10%.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 3</span>
+  <h3>Money Becomes n Times</h3>
+  <p>Interest earned is (n − 1) times the principal.</p>
+  <code class="sg-formula">R × T = 100 × (n − 1)</code>
+  <div class="sg-example"><strong>Example:</strong> Doubles (n=2) in 8 yrs → R = 100/8 = 12.5% per annum.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 4</span>
+  <h3>Different Rates for Different Periods</h3>
+  <p>Simply add the product R×T for each period.</p>
+  <code class="sg-formula">SI = P × (R₁T₁ + R₂T₂ + R₃T₃) / 100</code>
+  <div class="sg-example"><strong>Example:</strong> ₹1,000 at 5% for 2 yrs then 8% for 3 yrs → 1000×(10+24)/100 = ₹340.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 5</span>
+  <h3>Amount at Two Different Times</h3>
+  <p>Difference of two amounts equals SI for the time gap.</p>
+  <code class="sg-formula">SI per year = (A₂ − A₁) / (T₂ − T₁)</code>
+  <div class="sg-example"><strong>Example:</strong> ₹1,200 in 2 yrs & ₹1,400 in 4 yrs → SI/yr = ₹100 → P = 1200−200 = ₹1,000.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 6</span>
+  <h3>Equal Principal vs Equal Interest Split</h3>
+  <p>Divide total money P into parts earning equal SI.</p>
+  <code class="sg-formula">P₁ : P₂ = (1/R₁T₁) : (1/R₂T₂)</code>
+  <div class="sg-example"><strong>Example:</strong> Equal SI at 4% & 6% for same time → parts in ratio 6:4 = 3:2.</div>
+</div>
+    </div>
+  </div>
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-bolt"></i> Placement Practice Questions</h2>
+    <div class="sg-qa-list">
+      <details class="sg-qa">
+  <summary>Q1. At what rate % will a sum triple itself in 16 years at SI?</summary>
+  <div class="sg-qa-body">n = 3 → R × 16 = 100 × (3 − 1) = 200 → R = <strong>12.5%</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q2. A sum becomes ₹2,600 in 3 years and ₹3,000 in 5 years at SI. Find the principal and rate.</summary>
+  <div class="sg-qa-body">SI for 2 yrs = 400 → SI/yr = 200. P = 2600 − 600 = <strong>₹2,000</strong>. R = (200/2000)×100 = <strong>10%</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q3. If the interest rate is 3% higher, ₹2,000 fetches how much more SI in 4 years?</summary>
+  <div class="sg-qa-body">Extra SI = (2000 × 3 × 4)/100 = <strong>₹240</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q4. Divide ₹5,000 into two parts so SI on first at 5% for 2 yrs equals SI on second at 4% for 5 yrs.</summary>
+  <div class="sg-qa-body">R₁T₁ = 10, R₂T₂ = 20 → Ratio = 20:10 = 2:1. Parts = (2/3)×₹5,000 = <strong>₹3,333.33</strong> and (1/3)×₹5,000 = <strong>₹1,666.67</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q5. In how many years will ₹4,500 earn ₹1,080 interest at 6% p.a.?</summary>
+  <div class="sg-qa-body">T = (1080 × 100) / (4500 × 6) = 108000 / 27000 = <strong>4 years</strong>.</div>
+</details>
+    </div>
+  </div>
 </section>
 
 <footer>
