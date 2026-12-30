@@ -862,6 +862,90 @@ Final Answer: 1/35
 
 </section>
 
+<section class="sg-wrap" data-sg-guide="1">
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-layer-group"></i> Complete Guide: All 7 Types of Permutation &amp; Combination</h2>
+    <p class="sg-subtitle">Know exactly when order matters (nPr) vs when order doesn't matter (nCr).</p>
+    <div class="sg-grid">
+      <div class="sg-card">
+  <span class="sg-card-num">Type 1</span>
+  <h3>Counting Principle (AND vs OR)</h3>
+  <p>AND means multiply (sequential steps); OR means add (mutually exclusive choices).</p>
+  <code class="sg-formula">AND → × | OR → +</code>
+  <div class="sg-example"><strong>Example:</strong> 3 shirts AND 4 pants = 12 outfits. 3 tea OR 4 coffee = 7 choices.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 2</span>
+  <h3>Linear Permutations (nPr)</h3>
+  <p>Order matters (passwords, ranks, arranging letters/people).</p>
+  <code class="sg-formula">nPr = n! / (n − r)! | All n objects = n!</code>
+  <div class="sg-example"><strong>Example:</strong> Arrange 3 of 5 books = 5×4×3 = 60 ways.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 3</span>
+  <h3>Together / Never Together</h3>
+  <p>Tie 'together' items as ONE bundle; subtract from total for 'never together'.</p>
+  <code class="sg-formula">Never Together = Total − Together</code>
+  <div class="sg-example"><strong>Example:</strong> Vowels in 'CODE' (O,E) together: 3! × 2! = 12 ways.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 4</span>
+  <h3>Circular Permutations</h3>
+  <p>Fix one item to eliminate rotational duplicates.</p>
+  <code class="sg-formula">Circular = (n−1)! | Necklace = (n−1)!/2</code>
+  <div class="sg-example"><strong>Example:</strong> 6 people around round table = 5! = 120 ways.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 5</span>
+  <h3>Repeating Letters</h3>
+  <p>Divide by factorials of repeating item counts.</p>
+  <code class="sg-formula">n! / (p! × q! × r!)</code>
+  <div class="sg-example"><strong>Example:</strong> APPLE (5 letters, two P's) → 5!/2! = 60 words.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 6</span>
+  <h3>Combinations / Selection (nCr)</h3>
+  <p>Order does NOT matter (committees, teams, cards).</p>
+  <code class="sg-formula">nCr = n! / [r!(n − r)!]</code>
+  <div class="sg-example"><strong>Example:</strong> Pick 3 students out of 6 = 6C3 = 20 ways.</div>
+</div>
+      <div class="sg-card">
+  <span class="sg-card-num">Type 7</span>
+  <h3>Handshakes & Diagonals</h3>
+  <p>Classic one-line placement shortcuts.</p>
+  <code class="sg-formula">Handshakes = n(n−1)/2 | Diagonals = n(n−3)/2</code>
+  <div class="sg-example"><strong>Example:</strong> 10 people shake hands → 10×9/2 = 45 handshakes.</div>
+</div>
+    </div>
+  </div>
+  <div class="sg-block">
+    <h2 class="sg-title"><i class="fa-solid fa-bolt"></i> Placement Practice Questions</h2>
+    <div class="sg-qa-list">
+      <details class="sg-qa">
+  <summary>Q1. How many 3-digit even numbers can be formed from {1, 2, 3, 4, 5} without repetition?</summary>
+  <div class="sg-qa-body">Units digit: 2 choices (2 or 4). Remaining 2 places: 4×3 = 12. Total = 12×2 = <strong>24</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q2. In how many ways can the letters of 'LEVEL' be arranged?</summary>
+  <div class="sg-qa-body">5 letters; L repeats 2, E repeats 2 → 5! / (2! × 2!) = 120 / 4 = <strong>30</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q3. A committee of 3 is chosen from 5 boys and 4 girls with at least 1 girl.</summary>
+  <div class="sg-qa-body">Total 9C3 − 0 girls (5C3) = 84 − 10 = <strong>74 ways</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q4. How many diagonals does an octagon (8 sides) have?</summary>
+  <div class="sg-qa-body">n(n−3)/2 = 8×5/2 = <strong>20 diagonals</strong>.</div>
+</details>
+      <details class="sg-qa">
+  <summary>Q5. In how many ways can 5 friends sit around a circular table?</summary>
+  <div class="sg-qa-body">(5−1)! = 4! = <strong>24 ways</strong>.</div>
+</details>
+    </div>
+  </div>
+</section>
+
+
 
 </div>
 </div>

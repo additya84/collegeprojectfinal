@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | BCA Hub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm-body">
+  <!-- Fail-closed gate: admin UI stays hidden until server confirms Admin role -->
+  <div id="admGate" class="adm-gate">
+    <i class="fa-solid fa-shield-halved fa-beat-fade"></i>
+    <h2>Verifying administrator access...</h2>
+    <p id="admGateMsg">Checking your session securely with the server.</p>
+  </div>
+
+  <div id="admApp" class="adm-app" hidden>
+    <div id="admOverlay" class="adm-overlay"></div>
+
+    <aside id="admSidebar" class="adm-sidebar">
+      <div class="adm-brand">
+        <div class="adm-brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+          <strong>BCA Hub Admin</strong>
+          <small>Control Center</small>
+        </div>
+      </div>
+
+      <nav class="adm-nav" aria-label="Admin sections">
+        <button type="button" class="adm-nav-btn active" data-tab="overview">
+          <i class="fa-solid fa-chart-pie"></i> Overview
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="quizzes">
+          <i class="fa-solid fa-clipboard-question"></i> Quiz Management
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="notes">
+          <i class="fa-solid fa-book"></i> Notes Management
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="students">
+          <i class="fa-solid fa-users"></i> Student Management
+        </button>
+      </nav>
+
+      <div class="adm-sidebar-bottom">
+        <div class="adm-admin-meta">
+          <strong id="admName">Admin</strong>
+          <span id="admEmail"></span>
+        </div>
+        <a href="index.html" class="adm-nav-btn">
+          <i class="fa-solid fa-globe"></i> View Website
+        </a>
+        <button type="button" id="admLogoutBtn" class="adm-nav-btn">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <main class="adm-main">
+      <header class="adm-topbar">
+        <div class="adm-topbar-left">
+          <button type="button" id="admMenuToggle" class="adm-menu-toggle" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1 id="admPageTitle">Overview</h1>
+            <p id="admPageSub">Manage daily quizzes, notes, and students safely.</p>
+          </div>
+        </div>
+        <button type="button" id="admRefreshBtn" class="adm-btn adm-btn-soft">
+          <i class="fa-solid fa-rotate"></i> Refresh Data
+        </button>
+      </header>
+
+      <p id="admGlobalMsg" class="adm-msg" role="status"></p>
+
+      <!-- Overview Panel -->
+      <section id="tab-overview" class="adm-panel active">
+        <div class="adm-stats">
+          <div class="adm-stat-card">
+            <div class="adm-stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div><h3 id="statUsers">0</h3><span>Total Users</span></div>
+          </div>
+          <div class="adm-stat-card">
+            <div class="adm-stat-icon" style="background:#fee2e2;color:#dc2626;"><i class="fa-solid fa-user-slash"></i></div>
+            <div><h3 id="statBlocked">0</h3><span>Blocked Users</span></div>
+          </div>
+          <div class="adm-stat-card">
+            <div class="adm-stat-icon" style="background:#dcfce7;color:#15803d;"><i class="fa-solid fa-book"></i></div>
+            <div><h3 id="statNotes">0</h3><span>Published Notes</span></div>
+          </div>
+          <div class="adm-stat-card">
+            <div class="adm-stat-icon" style="background:#fef3c7;color:#b45309;"><i class="fa-solid fa-bolt"></i></div>
+            <div><h3 id="statDaily">0</h3><span>Daily Quizzes Live</span></div>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h2>Quick Actions</h2>
+          </div>
+          <div class="adm-toolbar">
+            <button type="button" class="adm-btn adm-btn-primary" data-jump="quizzes">
+              <i class="fa-solid fa-plus"></i> Update Daily Quiz
+            </button>
+            <button type="button" class="adm-btn adm-btn-soft" data-jump="notes">
+              <i class="fa-solid fa-file-circle-plus"></i> Add New Note
+            </button>
+            <button type="button" class="adm-btn adm-btn-soft" data-jump="students">
+              <i class="fa-solid fa-user-gear"></i> Manage Students
+            </button>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h2>Access Protection Summary</h2>
+          </div>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;color:#475569;line-height:1.7;">
+            <li>Every admin endpoint requires a signed JWT carrying <strong>Role = Admin</strong> verified on the server.</li>
+            <li>Each request re-checks the account in MongoDB so blocked or demoted accounts lose access immediately.</li>
+            <li>Public endpoints only return published notes and quizzes; student accounts and passwords are never exposed.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Quiz Management Panel -->
+      <section id="tab-quizzes" class="adm-panel">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h2 id="quizFormTitle">Create / Update Daily Quiz</h2>
+            <button type="button" id="quizResetBtn" class="adm-btn adm-btn-soft">
+              <i class="fa-solid fa-eraser"></i> Clear Form
+            </button>
+          </div>
+
+          <form id="quizForm">
+            <input type="hidden" id="quizEditId">
+            <div class="adm-form-grid">
+              <div class="adm-field">
+                <label for="quizTitle">Quiz Title *</label>
+                <input id="quizTitle" type="text" placeholder="e.g. Today's DBMS Challenge" required>
+              </div>
+              <div class="adm-field">
+                <label for="quizSubject">Subject *</label>
+                <input id="quizSubject" type="text" placeholder="e.g. DBMS / C Programming" required>
+              </div>
+              <div class="adm-field">
+                <label for="quizSemester">Semester</label>
+                <select id="quizSemester">
+                  <option value="1">Semester 1</option>
+                  <option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                  <option value="5">Semester 5</option>
+                  <option value="6">Semester 6</option>
+                </select>
+              </div>
+              <div class="adm-field">
+                <label for="quizDifficulty">Difficulty</label>
+                <select id="quizDifficulty">
+                  <option value="Daily">Daily</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+              <div class="adm-field">
+                <label for="quizDate">Quiz Date</label>
+                <input id="quizDate" type="date">
+              </div>
+              <div class="adm-field">
+                <label for="quizTime">Time Limit (seconds)</label>
+                <input id="quizTime" type="number" min="60" max="7200" value="600">
+              </div>
+              <div class="adm-field full">
+                <div class="adm-check-row">
+                  <label><input type="checkbox" id="quizIsDaily" checked> Set as Active Daily Quiz</label>
+                  <label><input type="checkbox" id="quizIsPublished" checked> Published (Visible to Students)</label>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <div class="adm-card-head" style="margin-bottom:8px;">
+                <h2 style="font-size:15px;">Questions</h2>
+                <div class="adm-toolbar">
+                  <button type="button" id="addQuestionBtn" class="adm-btn adm-btn-soft">
+                    <i class="fa-solid fa-plus"></i> Add Question
+                  </button>
+                  <button type="button" id="toggleJsonImportBtn" class="adm-btn adm-btn-soft">
+                    <i class="fa-solid fa-file-import"></i> Bulk Import JSON
+                  </button>
+                </div>
+              </div>
+
+              <div id="jsonImportBox" class="adm-field" hidden>
+                <label for="quizJsonInput">Paste JSON Array (same format as existing quiz JSON files)</label>
+                <textarea id="quizJsonInput" rows="5" placeholder='[{"question":"What is SQL?","options":["Query Lang","OS","CPU","Cable"],"answer":0}]'></textarea>
+                <button type="button" id="applyJsonImportBtn" class="adm-btn adm-btn-soft" style="margin-top:8px;">
+                  Load Questions from JSON
+                </button>
+              </div>
+
+              <div id="quizQuestionsList" class="adm-q-list"></div>
+            </div>
+
+            <button type="submit" id="quizSaveBtn" class="adm-btn adm-btn-primary">
+              <i class="fa-solid fa-floppy-disk"></i> Save Quiz
+            </button>
+          </form>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h2>All Quizzes</h2>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Subject / Sem</th>
+                  <th>Date &amp; Status</th>
+                  <th>Questions</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="quizzesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notes Management Panel -->
+      <section id="tab-notes" class="adm-panel">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h2 id="noteFormTitle">Add / Create Note</h2>
+            <button type="button" id="noteResetBtn" class="adm-btn adm-btn-soft">
+              <i class="fa-solid fa-eraser"></i> Clear Form
+            </button>
+          </div>
+
+          <form id="noteForm">
+            <input type="hidden" id="noteEditId">
+            <div class="adm-form-grid">
+              <div class="adm-field">
+                <label for="noteTitle">Note Title *</label>
+                <input id="noteTitle" type="text" placeholder="e.g. DBMS Normalization Complete Notes" required>
+              </div>
+              <div class="adm-field">
+                <label for="noteSubject">Subject *</label>
+                <input id="noteSubject" type="text" placeholder="e.g. Database Management System" required>
+              </div>
+              <div class="adm-field">
+                <label for="noteSemester">Semester</label>
+                <select id="noteSemester">
+                  <option value="1">Semester 1</option>
+                  <option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                  <option value="5">Semester 5</option>
+                  <option value="6">Semester 6</option>
+                </select>
+              </div>
+              <div class="adm-field">
+                <label for="noteUnit">Unit / Label</label>
+                <input id="noteUnit" type="text" placeholder="e.g. Unit 1" value="Unit 1">
+              </div>
+              <div class="adm-field full">
+                <label for="noteFileUrl">PDF / Note URL (optional — leave blank to show Coming Soon popup)</label>
+                <input id="noteFileUrl" type="text" placeholder="https://... or assets/notes-pdf/sem1/file.pdf">
+              </div>
+              <div class="adm-field full">
+                <label for="noteDescription">Description</label>
+                <textarea id="noteDescription" rows="3" placeholder="Short summary of topics covered in this note..."></textarea>
+              </div>
+              <div class="adm-field full">
+                <div class="adm-check-row">
+                  <label><input type="checkbox" id="noteIsPublished" checked> Published (Visible on Notes Hub)</label>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" id="noteSaveBtn" class="adm-btn adm-btn-primary">
+              <i class="fa-solid fa-floppy-disk"></i> Save Note
+            </button>
+          </form>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h2>All Notes</h2>
+            <div class="adm-toolbar">
+              <select id="notesFilterSem">
+                <option value="">All Semesters</option>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+              </select>
+            </div>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Subject / Sem</th>
+                  <th>Unit</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="notesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Management Panel -->
+      <section id="tab-students" class="adm-panel">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h2>Registered Students</h2>
+            <div class="adm-toolbar">
+              <input id="studentSearch" type="search" placeholder="Search name, email, roll no...">
+              <select id="studentFilterSem">
+                <option value="">All Semesters</option>
+                <option value="1">Sem 1</option>
+                <option value="2">Sem 2</option>
+                <option value="3">Sem 3</option>
+                <option value="4">Sem 4</option>
+                <option value="5">Sem 5</option>
+                <option value="6">Sem 6</option>
+              </select>
+              <button type="button" id="studentSearchBtn" class="adm-btn adm-btn-soft">Filter</button>
+            </div>
+          </div>
+
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Roll / Sem</th>
+                  <th>Progress / Avg</th>
+                  <th>Role &amp; Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="studentEditCard" class="adm-card" hidden>
+          <div class="adm-card-head">
+            <h2>Edit Student Account</h2>
+            <button type="button" id="studentEditCancel" class="adm-btn adm-btn-soft">Cancel</button>
+          </div>
+          <form id="studentEditForm">
+            <input type="hidden" id="editStudentId">
+            <div class="adm-form-grid">
+              <div class="adm-field">
+                <label for="editStudentName">Full Name</label>
+                <input id="editStudentName" type="text" required>
+              </div>
+              <div class="adm-field">
+                <label for="editStudentRoll">Roll Number</label>
+                <input id="editStudentRoll" type="text">
+              </div>
+              <div class="adm-field">
+                <label for="editStudentSem">Semester</label>
+                <input id="editStudentSem" type="text" placeholder="1 - 6">
+              </div>
+              <div class="adm-field">
+                <label for="editStudentRole">Role</label>
+                <select id="editStudentRole">
+                  <option value="Student">Student</option>
+                  <option value="Admin">Admin</option>
+                </select>
+              </div>
+              <div class="adm-field full">
+                <div class="adm-check-row">
+                  <label><input type="checkbox" id="editStudentBlocked"> Block Account (prevent login)</label>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="adm-btn adm-btn-primary">
+              <i class="fa-solid fa-floppy-disk"></i> Save Changes
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

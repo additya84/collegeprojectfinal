@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | BCA Hub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm-body">
+  <main class="adm-login-shell">
+    <section class="adm-login-card" aria-labelledby="adminLoginHeading">
+      <div class="adm-login-brand">
+        <div class="adm-login-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+          <h1 id="adminLoginHeading">BCA Hub Admin</h1>
+          <p>Restricted administrator sign-in</p>
+        </div>
+      </div>
+
+      <form id="adminLoginForm" autocomplete="off">
+        <div class="adm-field">
+          <label for="adminEmail">Admin Email</label>
+          <input id="adminEmail" type="email" placeholder="admin@example.com" required>
+        </div>
+
+        <div class="adm-field">
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" type="password" placeholder="Enter admin password" required>
+        </div>
+
+        <button id="adminLoginBtn" type="submit" class="adm-btn adm-btn-primary adm-btn-full">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In to Admin Panel
+        </button>
+
+        <p id="adminLoginMsg" class="adm-msg" role="alert"></p>
+      </form>
+
+      <div class="adm-login-footer">
+        <span><i class="fa-solid fa-lock"></i> Role-verified access</span>
+        <a href="index.html">Back to site</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const apiBaseUrl = window.BCA_API_BASE || "https://collegeprojectfinal-1.onrender.com/api";
+      const tokenKey = "bcaHubToken";
+      const profileKey = "bcaHubProfile";
+      const form = document.getElementById("adminLoginForm");
+      const msgEl = document.getElementById("adminLoginMsg");
+      const btn = document.getElementById("adminLoginBtn");
+
+      function setMsg(text, type) {
+        msgEl.textContent = text;
+        msgEl.className = "adm-msg " + (type || "info");
+      }
+
+      // Pre-warm backend while admin types credentials
+      fetch(apiBaseUrl.replace(/\/api\/?$/, "/health"), { method: "GET", cache: "no-store" }).catch(function () {});
+
+      // If already signed in with a verified active admin token, redirect straight to panel
+      const existingToken = localStorage.getItem(tokenKey);
+      if (existingToken) {
+        fetch(apiBaseUrl + "/admin/me", {
+          headers: { Authorization: "Bearer " + existingToken }
+        })
+          .then(function (r) {
+            if (r.ok) window.location.replace("admin.html");
+          })
+          .catch(function () {});
+      }
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const email = document.getElementById("adminEmail").value.trim();
+        const password = document.getElementById("adminPassword").value;
+
+        btn.disabled = true;
+        setMsg("Verifying admin credentials...", "info");
+
+        try {
+          const loginRes = await fetch(apiBaseUrl + "/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+          });
+
+          const loginData = await loginRes.json().catch(function () { return null; });
+          if (!loginRes.ok || !loginData || !loginData.token) {
+            throw new Error((loginData && loginData.message) || "Invalid email or password.");
+          }
+
+          // Fail fast if login response already shows a non-Admin account (saves an extra round trip)
+          if (loginData.user && loginData.user.role && String(loginData.user.role).toLowerCase() !== "admin") {
+            throw new Error("Access denied. This account does not have Administrator privileges.");
+          }
+
+          // Server-side Admin role verification — blocks student tokens immediately
+          const verifyRes = await fetch(apiBaseUrl + "/admin/me", {
+            headers: { Authorization: "Bearer " + loginData.token }
+          });
+
+          if (!verifyRes.ok) {
+            if (verifyRes.status === 404) {
+              throw new Error("Admin API endpoint not deployed yet on the server. Redeploy BCAHubAPI backend with ADMIN_EMAIL & ADMIN_PASSWORD.");
+            }
+            throw new Error("Access denied. This account does not have Administrator privileges.");
+          }
+
+          const verifyData = await verifyRes.json().catch(function () { return {}; });
+          localStorage.setItem(tokenKey, loginData.token);
+          localStorage.setItem(profileKey, JSON.stringify({
+            fullName: (verifyData.admin && verifyData.admin.name) || (loginData.user && loginData.user.name) || "Admin",
+            email: (verifyData.admin && verifyData.admin.email) || email,
+            course: "Administrator",
+            role: "Admin"
+          }));
+          sessionStorage.setItem("bcaHubLoggedIn", "true");
+
+          setMsg("Verified! Opening Admin Panel...", "success");
+          window.location.replace("admin.html");
+        } catch (err) {
+          if (err instanceof TypeError) {
+            setMsg("Can't reach the backend server right now. Please try again in a moment.", "error");
+          } else {
+            setMsg(err.message || "Admin sign-in failed.", "error");
+          }
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

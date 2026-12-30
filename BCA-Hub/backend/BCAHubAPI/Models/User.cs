@@ -45,6 +45,15 @@ public class User
     [BsonElement("avatar")]
     public string Avatar { get; set; } = "../assets/images/profile.png";
 
+    [BsonElement("role")]
+    public string Role { get; set; } = "Student";
+
+    [BsonElement("isBlocked")]
+    public bool IsBlocked { get; set; } = false;
+
+    [BsonElement("createdAt")]
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
     [BsonElement("passwordHash")]
     public string PasswordHash { get; set; } = string.Empty;
 }

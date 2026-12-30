@@ -6,6 +6,9 @@ const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 const loginButton = loginForm.querySelector('button[type="submit"]');
 
+// Pre-warm the Render backend while the user is still typing
+fetch(apiBaseUrl.replace(/\/api\/?$/, "/health"), { method: "GET", cache: "no-store" }).catch(() => {});
+
 function showLoginMessage(message, isError = false) {
     loginMessage.textContent = message;
     loginMessage.style.color = isError ? "#dc2626" : "#16a34a";
@@ -58,7 +61,8 @@ loginForm.addEventListener("submit", async (event) => {
             email: data.user.email || payload.email,
             rollNumber: data.user.rollNumber || "",
             semester: data.user.semester || "",
-            course: "BCA Student"
+            course: "BCA Student",
+            role: data.user.role || "Student"
         }));
         sessionStorage.setItem("bcaHubLoggedIn", "true");
 

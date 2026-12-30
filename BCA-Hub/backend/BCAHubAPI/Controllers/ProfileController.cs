@@ -45,9 +45,26 @@ public class ProfileController : ControllerBase
 
         dto.Sanitize();
 
+        if (user.IsBlocked)
+        {
+            return Unauthorized(new { message = "Your account has been blocked by the administrator" });
+        }
+
+        var normalizedEmail = dto.Email.ToLowerInvariant();
+        if (!string.IsNullOrWhiteSpace(normalizedEmail) && normalizedEmail != user.Email.ToLowerInvariant())
+        {
+            var conflict = await _context.Users
+                .Find(x => x.Email == normalizedEmail && x.Id != user.Id)
+                .FirstOrDefaultAsync();
+            if (conflict != null)
+            {
+                return BadRequest(new { message = "Email address is already in use by another account" });
+            }
+        }
+
         var update = Builders<User>.Update
             .Set(x => x.Name, dto.FullName)
-            .Set(x => x.Email, dto.Email.ToLowerInvariant())
+            .Set(x => x.Email, string.IsNullOrWhiteSpace(normalizedEmail) ? user.Email : normalizedEmail)
             .Set(x => x.RollNumber, dto.RollNumber)
             .Set(x => x.College, dto.College)
             .Set(x => x.Course, dto.Course)
@@ -105,7 +122,8 @@ public class ProfileController : ControllerBase
             user.Progress,
             user.Skills,
             user.About,
-            user.Avatar
+            user.Avatar,
+            role = string.IsNullOrWhiteSpace(user.Role) ? "Student" : user.Role
         };
     }
 }

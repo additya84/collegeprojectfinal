@@ -42,6 +42,7 @@ public class AuthService : IAuthService
 
         var existingUser = await _context.Users
             .Find(x => x.Email == dto.Email)
+            .Project(u => new { u.Id })
             .FirstOrDefaultAsync();
 
         if (existingUser != null)
@@ -55,7 +56,10 @@ public class AuthService : IAuthService
             Email = dto.Email,
             RollNumber = dto.RollNumber,
             Semester = dto.Semester,
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password)
+            Role = "Student",
+            IsBlocked = false,
+            CreatedAt = DateTime.UtcNow,
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password, workFactor: 10)
         };
 
         await _context.Users.InsertOneAsync(user);
@@ -73,7 +77,8 @@ public class AuthService : IAuthService
                 user.Name,
                 user.Email,
                 user.RollNumber,
-                user.Semester
+                user.Semester,
+                role = string.IsNullOrWhiteSpace(user.Role) ? "Student" : user.Role
             }
         };
         }
@@ -90,8 +95,20 @@ public class AuthService : IAuthService
         dto.Email = (dto.Email ?? string.Empty).Trim().ToLowerInvariant();
         dto.Password = (dto.Password ?? string.Empty).Trim();
 
+        // Project only the fields needed for login (skips large Avatar/About fields)
         var user = await _context.Users
             .Find(x => x.Email == dto.Email)
+            .Project(u => new User
+            {
+                Id = u.Id,
+                Name = u.Name,
+                Email = u.Email,
+                RollNumber = u.RollNumber,
+                Semester = u.Semester,
+                Role = u.Role,
+                IsBlocked = u.IsBlocked,
+                PasswordHash = u.PasswordHash
+            })
             .FirstOrDefaultAsync();
 
         if (user == null || string.IsNullOrEmpty(user.PasswordHash))
@@ -99,11 +116,20 @@ public class AuthService : IAuthService
             return new AuthResult { Success = false, Message = "Invalid email or password" };
         }
 
-        if (!BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash.Trim()))
+        // Run CPU-bound BCrypt verification on thread pool to avoid blocking ASP.NET request threads
+        var hash = user.PasswordHash.Trim();
+        var passwordValid = await Task.Run(() => BCrypt.Net.BCrypt.Verify(dto.Password, hash));
+        if (!passwordValid)
         {
             return new AuthResult { Success = false, Message = "Invalid email or password" };
         }
 
+        if (user.IsBlocked)
+        {
+            return new AuthResult { Success = false, Message = "Your account has been blocked by the administrator" };
+        }
+
+        var role = string.IsNullOrWhiteSpace(user.Role) ? "Student" : user.Role;
         var token = GenerateJwtToken(user);
 
         return new AuthResult
@@ -117,7 +143,8 @@ public class AuthService : IAuthService
                 user.Name,
                 user.Email,
                 user.RollNumber,
-                user.Semester
+                user.Semester,
+                role
             }
         };
         }
@@ -132,11 +159,14 @@ public class AuthService : IAuthService
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.SecretKey));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
+        var role = string.IsNullOrWhiteSpace(user.Role) ? "Student" : user.Role;
+
         var claims = new[]
         {
             new Claim(ClaimTypes.NameIdentifier, user.Id ?? string.Empty),
             new Claim(ClaimTypes.Email, user.Email),
-            new Claim(ClaimTypes.Name, user.Name)
+            new Claim(ClaimTypes.Name, user.Name),
+            new Claim(ClaimTypes.Role, role)
         };
 
         var token = new JwtSecurityToken(

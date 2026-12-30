@@ -3,6 +3,9 @@ const profileKey = "bcaHubProfile";
 const tokenKey = "bcaHubToken";
 const apiBaseUrl = "https://collegeprojectfinal-1.onrender.com/api";
 
+const NOTE_PROGRESS_POINTS = 2;     // 1 real note read = +2%
+const QUIZ_PROGRESS_POINTS = 8;     // 1 quiz attempted = +8%
+
 function getProfile() {
     try {
         return JSON.parse(localStorage.getItem(profileKey)) || {};
@@ -23,6 +26,12 @@ function getDashboardAvatar(profile) {
     }
 
     return avatar;
+}
+
+function isRealNoteEntry(note) {
+    if (!note || !note.noteId) return false;
+    if (note.source === "real-note-read") return true;
+    return /\/pages\/notes\/semester[1-6]\/(?!index\.html$)[^/]+\.html$/i.test(String(note.noteId));
 }
 
 function renderUserDetails() {
@@ -80,10 +89,6 @@ function getLearningStats() {
     }
 }
 
-function saveLearningStats(stats) {
-    localStorage.setItem(learningStatsKey, JSON.stringify(stats));
-}
-
 function calculateProgress(stats) {
     const uniqueQuizzes = new Map();
     (Array.isArray(stats.quizzes) ? stats.quizzes : []).forEach((quiz, index) => {
@@ -92,22 +97,20 @@ function calculateProgress(stats) {
         uniqueQuizzes.set(quizId, quiz);
     });
     const quizzes = Array.from(uniqueQuizzes.values());
+
+    // Only count genuine subject note reads (never button clicks or index pages)
     const uniqueNotes = new Map();
     (Array.isArray(stats.notes) ? stats.notes : []).forEach((note) => {
-        if (!note) return;
-        const noteId = note.noteId || note.title;
-        if (noteId) uniqueNotes.set(noteId, note);
+        if (!isRealNoteEntry(note)) return;
+        uniqueNotes.set(String(note.noteId).toLowerCase(), note);
     });
     const notes = Array.from(uniqueNotes.values());
+
     const averageScore = quizzes.length
         ? Math.round(quizzes.reduce((total, quiz) => total + Number(quiz.percent || 0), 0) / quizzes.length)
         : 0;
-    const progress = Math.min(
-        100,
-        Math.min(notes.length * 8, 35) +
-        Math.min(quizzes.length * 12, 45) +
-        Math.round(averageScore * 0.2)
-    );
+
+    const progress = Math.max(0, Math.min(100, (notes.length * NOTE_PROGRESS_POINTS) + (quizzes.length * QUIZ_PROGRESS_POINTS)));
 
     return {
         progress,
@@ -155,18 +158,6 @@ async function syncProfileProgress(profile) {
     }
 }
 
-function getProgressMessage(progress) {
-    if (progress >= 80) {
-        return "Strong progress. Keep revising and testing.";
-    }
-
-    if (progress >= 45) {
-        return "Good pace. Add more notes and quizzes.";
-    }
-
-    return "Read a Notes page for 12 seconds or complete a quiz to start tracking progress.";
-}
-
 function renderProgress() {
     const progressData = calculateProgress(getLearningStats());
     const circle = document.querySelector(".circle");
@@ -181,48 +172,25 @@ function renderProgress() {
 
     if (circleValue) {
         circleValue.textContent = `${progressData.progress}%`;
+        circleValue.style.color = "#6d5dfc";
     }
 
+    // Update real stats cards (keep Previous Papers count intact at index 2)
     if (statCards.length >= 4) {
-        statCards[0].textContent = progressData.notesRead;
-        statCards[1].textContent = progressData.quizzesTaken;
+        statCards[0].textContent = String(progressData.notesRead);
+        statCards[1].textContent = String(progressData.quizzesTaken);
         statCards[3].textContent = `${progressData.averageScore}%`;
     }
 
     if (progressList) {
         progressList.innerHTML = `
-            <p>Notes read: ${progressData.notesRead}</p>
-            <p>Quizzes completed: ${progressData.quizzesTaken}</p>
-            <p>Average quiz score: ${progressData.averageScore}%</p>
-            <p>A Notes page counts after 12 seconds of active reading.</p>
-            <p>${getProgressMessage(progressData.progress)}</p>
+            <p>Notes read: <strong>${progressData.notesRead}</strong></p>
+            <p>Quiz attempted: <strong>${progressData.quizzesTaken}</strong></p>
         `;
     }
 
     updateProfileProgress(progressData);
 }
-
-document.querySelectorAll(".note-card button").forEach((button) => {
-    button.addEventListener("click", () => {
-        const card = button.closest(".note-card");
-        const title = card?.querySelector("h3")?.textContent?.trim() || "Dashboard Note";
-        const stats = {
-            quizzes: [],
-            notes: [],
-            ...getLearningStats()
-        };
-
-        if (!stats.notes.some((note) => note && (note.noteId === title || note.title === title))) {
-            stats.notes.push({
-                noteId: title,
-                title,
-                readAt: new Date().toISOString()
-            });
-            saveLearningStats(stats);
-            renderProgress();
-        }
-    });
-});
 
 renderUserDetails();
 renderProgress();
